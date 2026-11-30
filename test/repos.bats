@@ -271,6 +271,33 @@ eval_fn() {
   [[ "$output" == *"destination already exists"* ]]
 }
 
+# --- list --------------------------------------------------------------------
+
+@test "list: prints bare and work repos relative to REPOS_DIR, sorted" {
+  make_fixtures
+  run env REPOS_DIR="$REPOS" bash "$SCRIPT" list
+  [ "$status" -eq 0 ]
+  [ "$output" = "$(printf 'github.com/o/bare.git\ngithub.com/o/work\ngitlab.com/group/sub/deep.git')" ]
+}
+
+@test "list: skips non-repos and nested repos" {
+  make_fixtures
+  git init -q "$REPOS/github.com/o/outer"
+  git init -q "$REPOS/github.com/o/outer/inner"
+  run env REPOS_DIR="$REPOS" bash "$SCRIPT" list
+  [ "$status" -eq 0 ]
+  [[ "$output" != *notrepo* ]]
+  [[ "$output" != *stray* ]]
+  [[ "$output" != *emptyowner* ]]
+  [[ "$output" != *outer/inner* ]]
+}
+
+@test "list: errors when REPOS_DIR is missing" {
+  run env REPOS_DIR="$BATS_TEST_TMPDIR/nope" bash "$SCRIPT" list
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"Repository directory not found"* ]]
+}
+
 # --- picker ------------------------------------------------------------------
 
 make_fixtures() {

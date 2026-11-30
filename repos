@@ -92,6 +92,29 @@ _repos_repo_dirs() {
 }
 
 #######################################
+# Print every repo as a path relative to REPOS_DIR, sorted.
+# Globals:
+#   REPOS_DIR
+# Arguments:
+#   None
+# Outputs:
+#   Writes relative repo paths to stdout.
+# Returns:
+#   1 when REPOS_DIR does not exist, 0 otherwise.
+#######################################
+_repos_list() {
+  if [[ ! -d "$REPOS_DIR" ]]; then
+    printf 'Repository directory not found: %s\n' "$REPOS_DIR" >&2
+    return 1
+  fi
+  _repos_repo_dirs |
+    while IFS= read -r d; do
+      printf '%s\n' "${d#"$REPOS_DIR/"}"
+    done |
+    sort
+}
+
+#######################################
 # Parse a clone/create source into _SRC_HOST/_SRC_OWNER/_SRC_REPO/_SRC_URL.
 # Accepted forms:
 #   https://host/owner[/subgroup...]/repo[.git][/]
@@ -708,6 +731,7 @@ Usage:
   rl "<description>"       Jump to a repo matching a description (needs
                            JEV_KEY).
   repos                    Print picked repo dir (used by shell hook: r).
+  repos list               Print repo paths relative to REPOS_DIR.
   repos launch "<desc>"    Print the matching repo dir via Jev, or nothing
                            (used by hook: rl).
   repos clone [flags] <src>
@@ -907,6 +931,7 @@ main() {
   case "${1:-}" in
     clone) shift; _repos_clone "$@" ;;
     create) shift; _repos_create "$@" ;;
+    list) shift; _repos_list "$@" ;;
     launch) shift; _launch "$@" ;;
     init) shift; _init "$@" ;;
     help|-h|--help) usage ;;

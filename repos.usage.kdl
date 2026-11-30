@@ -36,6 +36,9 @@ example "r" header="Hop into a repo" help="Pick a repo (then a worktree) with fz
 example "rl \"the one that handles the auth group sync\"" header="Hop by description" help="Jump to the repo matching a description via Jev (needs a key)"
 example "repos clone markazos/markazos" header="Clone shorthand" help="Clone into the layout via ssh, bare by default"
 example "repos create thisisibrahimd/my-new-repo" header="Create a repo" help="Init a new bare repo under your owner"
+example "repos list" header="List all repos" help="Print repo paths relative to REPOS_DIR"
+
+cmd "list" help="Print repo paths relative to REPOS_DIR, sorted" {}
 
 cmd "clone" help="Clone into the layout, print the path" {
   flag "--bare" help="Force a bare repository (default), name suffixed with .git"

@@ -64,7 +64,21 @@ Init a new bare repo under your owner
 repos create thisisibrahimd/my-new-repo
 ```
 
+**List all repos**
+
+Print repo paths relative to REPOS_DIR
+
+```
+repos list
+```
+
 - **Usage:** `repos [SUBCOMMAND]`
+
+## `repos list`
+
+- **Usage:** `repos list`
+
+Print repo paths relative to REPOS_DIR, sorted
 
 ## `repos clone`
 
